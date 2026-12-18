@@ -49,3 +49,20 @@ model RecipeIngredient {
   @@id([recipeId, ingredientId])
   @@index([ingredientId])
 }
+
+/// One participant session of the unmoderated usability test (/usability-test).
+/// Anonymous: identified only by the participant code (T02–T06), never by name or email.
+model UsabilityResponse {
+  /// Random id generated in the participant's browser for this session.
+  id              String   @id
+  participantCode String
+  /// "recipematch-first" or "web-first"
+  taskOrder       String
+  completed       Boolean  @default(false)
+  /// Answers keyed by the question ids in lib/usability/questions.ts
+  answers         Json
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([participantCode])
+}
